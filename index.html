@@ -134,6 +134,43 @@
       margin-bottom: 10px;
     }
 
+    /* Grants & Awards：標題粗體＋下方斜體小字機構＋固定右側斜體年份 */
+    .grant-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .grant-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      column-gap: 20px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .grant-row:last-child {
+      border-bottom: none;
+    }
+    .grant-title {
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .grant-org {
+      display: block;
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .grant-years {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
     /* 右欄 Education / Experience 項目樣式 */
     .entry-list {
       list-style: square;
@@ -169,20 +206,6 @@
       font-weight: 500;
     }
 
-    /* 論文區塊 */
-    .pub-category {
-      font-style: italic;
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0 0 6px 0;
-    }
-    .pub-title {
-      font-weight: 600;
-      color: var(--accent);
-      margin: 0 0 12px 0;
-      line-height: 1.5;
-    }
-
     footer {
       border-top: 1px solid var(--border);
       padding-top: 16px;
@@ -202,6 +225,10 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 16px;
+      }
+      .grant-row {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
       }
     }
   </style>
@@ -250,14 +277,14 @@
       </div>
 
       <nav>
-        <a href="#about">About</a>
+        <a href="index.html">Home</a>
         <a href="publications.html">Publications</a>
-        <a href="CV.html">CV</a>
+        <a href="CV.htm">CV</a>
       </nav>
     </header>
 
     <main class="main-grid">
-      <!-- 左欄：About Me、Publications -->
+      <!-- 左欄：About Me、Grants & Awards -->
       <div class="left-column">
         <section id="about">
           <h2>About Me</h2>
@@ -267,6 +294,47 @@
           <p>
             Beyond his academic pursuits, Marco has extensive experience in policy research and strategic analysis within Taiwan’s leading think tanks. He served as a Research Associate at the Taiwan ASEAN Studies Center (TASC) within the Chung-Hua Institution for Economic Research (CIER), where he focused on regional economic integration and Taiwan’s engagement with Southeast Asia. Prior to this, he was an Assistant Researcher at the Taiwan Institute of Economic Research (TIER). These professional experiences have enabled him to cultivate a strong capability to bridge academic theory with practical policy output.
           </p>
+        </section>
+
+        <section id="grants">
+          <h2>Grants &amp; Awards</h2>
+          <ul class="grant-list">
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Taiwan–Belgium–Netherlands Academic Exchange and International Mobility Grant Program</span>
+                <span class="grant-org">Ministry of Education, Taiwan</span>
+              </div>
+              <span class="grant-years">2026</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Graduate Students Study Abroad Program 國科會博士生千里馬</span>
+                <span class="grant-org">Ministry of Science and Technology, Taiwan</span>
+              </div>
+              <span class="grant-years">2026</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Travel Grants</span>
+                <span class="grant-org">College of Social Science, National Sun Yat-sen University</span>
+              </div>
+              <span class="grant-years">2023, 2024</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Travel Grants</span>
+                <span class="grant-org">College of International Affairs, National Chengchi University</span>
+              </div>
+              <span class="grant-years">2018, 2019</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">International Conference Participation Scholarship</span>
+                <span class="grant-org">Ministry of Science and Technology, Taiwan</span>
+              </div>
+              <span class="grant-years">2019, 2023, 2024, 2025</span>
+            </li>
+          </ul>
         </section>
       </div>
 
