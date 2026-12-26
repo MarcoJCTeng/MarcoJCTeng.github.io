@@ -6,7 +6,15 @@
   <title>Marco Jiunn-Cherng Teng | Personal Website</title>
   <style>
     :root {
-          /* Light Mode 配色 */
+      --bg: #1e232a;
+      --card-bg: #272d36;
+      --navbar-bg: rgba(30, 35, 42, 0.95);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --border: #3a424e;
+    }
+    /* Light Mode 配色 */
     [data-theme="light"] {
       --bg: #f1f5f9;
       --card-bg: #ffffff;
@@ -20,8 +28,6 @@
     [data-theme="light"] .nav-brand,
     [data-theme="light"] .grant-title,
     [data-theme="light"] .entry-header,
-    [data-theme="light"] .pub-ref strong,
-    [data-theme="light"] .conf-title,
     [data-theme="light"] h3.sub-heading {
       color: #0f172a;
     }
@@ -33,44 +39,7 @@
       background-color: var(--accent);
       color: #ffffff;
     }
-    [data-theme="light"] .pub-item {
-      background: #f8fafc;
-    }
-    [data-theme="light"] .abstract-box {
-      background: #f1f5f9;
-    }
-    [data-theme="light"] .year-pill {
-      color: #0c4a6e;
-      background: #e0f2fe;
-      border-color: rgba(2, 132, 199, 0.35);
-    }
 
-    /* 導覽列切換按鈕 */
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-    .theme-toggle:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    .theme-toggle svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
-
-    }
     * {
       box-sizing: border-box;
     }
@@ -80,7 +49,8 @@
       color: var(--text);
       line-height: 1.75;
       margin: 0;
-      padding: 96px 20px 48px; /* 預留上方固定導覽列高度 */
+      padding: 96px 20px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* 固定在最上方的滿版導覽列 */
@@ -130,6 +100,31 @@
       color: var(--accent);
     }
 
+    /* 導覽列 Light/Dark 切換按鈕 */
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -137,6 +132,7 @@
       padding: 48px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     header.profile-section {
       border-bottom: 1px solid var(--border);
@@ -357,7 +353,6 @@
         <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
           <svg id="theme-icon" viewBox="0 0 24 24"></svg>
         </button>
-
       </div>
     </div>
   </nav>
@@ -563,5 +558,34 @@
       &copy; 2026 Marco Jiunn-Cherng Teng. Hosted on GitHub Pages.
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const sunPath = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM5 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h2zm13.364-6.364a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zM7.05 16.95a1 1 0 0 1 0 1.414L5.636 19.778a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm11.314 2.828a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 0 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.05 7.05a1 1 0 0 1-1.414 0L4.222 5.636a1 1 0 0 1 1.414-1.414L7.05 5.636a1 1 0 0 1 0 1.414z"/>';
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          icon.innerHTML = moonPath;
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          icon.innerHTML = sunPath;
+        }
+      }
+
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      applyTheme(savedTheme);
+
+      btn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>
