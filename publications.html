@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications | Marco Jiunn-Cherng Teng</title>
+  <style>
+    :root {
+      --bg: #1e232a;
+      --card-bg: #272d36;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --border: #3a424e;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      margin: 0;
+      padding: 48px 20px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .site-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 1.85rem;
+      color: #ffffff;
+      margin: 0 0 24px 0;
+    }
+    section {
+      margin-bottom: 36px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 16px 0;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      color: var(--accent);
+    }
+    .pub-item {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .pub-item:last-child {
+      border-bottom: none;
+    }
+    .pub-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 4px 0;
+    }
+    .pub-meta {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin: 0 0 8px 0;
+    }
+    .pub-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.88rem;
+      margin-right: 12px;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    .pub-links a:hover {
+      background: var(--accent);
+      color: #1e232a;
+      border-color: var(--accent);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="index.html" class="site-title">Marco Jiunn-Cherng Teng</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="publications.html" class="active">Publications</a>
+        <a href="index.html#education">Education</a>
+        <a href="index.html#research">Research</a>
+        <a href="index.html#experience">Experience</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Publications</h1>
+
+      <section id="journal-articles">
+        <h2>Peer-Reviewed Journal Articles</h2>
+        <div class="pub-item">
+          <p class="pub-title">From Crony Capitalism to Political Inequality: The Mediating Role of Economic Inequality in Post-Authoritarian Indonesia</p>
+          <p class="pub-meta">Marco Jiunn-Cherng Teng · <em>Journal Name</em> (Year)</p>
+          <div class="pub-links">
+            <a href="#" target="_blank" rel="noopener noreferrer">DOI / Link</a>
+            <a href="#" target="_blank" rel="noopener noreferrer">PDF</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="working-papers">
+        <h2>Working Papers &amp; Manuscripts Under Review</h2>
+        <div class="pub-item">
+          <p class="pub-title">Paper Title Here</p>
+          <p class="pub-meta">Marco Jiunn-Cherng Teng · Under Review / In Progress</p>
+        </div>
+      </section>
+
+      <section id="conferences">
+        <h2>Conference Presentations</h2>
+        <div class="pub-item">
+          <p class="pub-title">Fractured Consensus Under External Threats: Mapping Affective Polarization and Generational Difference in the Taiwan Strait</p>
+          <p class="pub-meta">19th Pan-European Conference on International Relations (EISA PEC), Lisbon, Portugal (September 2026)</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Marco Jiunn-Cherng Teng. Hosted on GitHub Pages.
+    </footer>
+  </div>
+</body>
+</html>
