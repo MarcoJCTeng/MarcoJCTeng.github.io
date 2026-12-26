@@ -8,10 +8,14 @@
     :root {
       --bg: #1e232a;
       --card-bg: #272d36;
+      --navbar-bg: rgba(30, 35, 42, 0.95);
       --text: #f1f5f9;
       --muted: #cbd5e1;
       --accent: #7dd3fc;
       --border: #3a424e;
+    }
+    * {
+      box-sizing: border-box;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
@@ -19,8 +23,56 @@
       color: var(--text);
       line-height: 1.75;
       margin: 0;
-      padding: 48px 20px;
+      padding: 96px 20px 48px; /* 預留上方固定導覽列高度 */
     }
+
+    /* 固定在最上方的滿版導覽列 */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+    .nav-container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -28,36 +80,6 @@
       padding: 48px;
       border-radius: 12px;
       border: 1px solid var(--border);
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 32px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-    .site-title {
-      font-size: 1.4rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-decoration: none;
-    }
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    nav a:hover, nav a.active {
-      color: var(--accent);
-      text-decoration: underline;
     }
     h1 {
       font-size: 1.85rem;
@@ -222,6 +244,11 @@
     }
 
     @media (max-width: 680px) {
+      body { padding-top: 84px; }
+      .nav-container { padding: 0 16px; }
+      .nav-brand { font-size: 1rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.88rem; }
       .container { padding: 28px 20px; }
       .pub-item {
         flex-direction: column;
@@ -238,16 +265,19 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <a href="index.html" class="site-title">Marco Jiunn-Cherng Teng</a>
-      <nav>
+  <!-- 固定頂部導覽列 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Marco Jiunn-Cherng Teng</a>
+      <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="publications.html" class="active">Publications</a>
         <a href="CV.htm">CV</a>
-      </nav>
-    </header>
+      </div>
+    </div>
+  </nav>
 
+  <div class="container">
     <main>
       <h1>Publications</h1>
 
@@ -329,7 +359,7 @@
                   This paper aims to explore how a small state like Taiwan can maximize its international space amidst the shifting global order from U.S. unipolarity to intense U.S.-China strategic competition. It specifically questions whether betting solely on one superpower while marginalizing the other is a prudent strategy for gaining access to international organizations and events. Ultimately, the authors argue that instead of a one-sided diplomatic approach, Taiwan should leverage sophisticated bargaining skills to deepen cooperation with both China and the U.S. simultaneously to effectively secure its national interests.
                 </div>
               </details>
-              <a class="action-btn" href="https://www.researchgate.net/profile/Mehmet-Ozkul/publication/362545700_Turkiye%27de_Tayvan_Calismalari_-III_Taiwan_Studies_in_Turkiye_-III/links/62f0cbb188b83e7320b9f82d/Tuerkiyede-Tayvan-Calismalari-III-Taiwan_Studies_in_Turkiye-III.pdf#page=126" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="action-btn" href="https://www.researchgate.net/profile/Mehmet-Ozkul/publication/362545700_Turkiye%27de_Tayvan_Calismalari_-III_Taiwan_Studies_in_Turkiye_-III/links/62f0cbb188b83e7320b9f82d/Tuerkiyede-Tayvan-Calismalari-III-Taiwan_Studies_in-Turkiye-III.pdf#page=126" target="_blank" rel="noopener noreferrer">PDF</a>
             </div>
           </div>
         </div>
