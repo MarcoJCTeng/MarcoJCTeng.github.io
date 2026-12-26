@@ -6,7 +6,15 @@
   <title>Publications | Marco Jiunn-Cherng Teng</title>
   <style>
     :root {
-         /* Light Mode 配色 */
+      --bg: #1e232a;
+      --card-bg: #272d36;
+      --navbar-bg: rgba(30, 35, 42, 0.95);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --border: #3a424e;
+    }
+    /* Light Mode 配色 */
     [data-theme="light"] {
       --bg: #f1f5f9;
       --card-bg: #ffffff;
@@ -18,20 +26,9 @@
     }
     [data-theme="light"] h1,
     [data-theme="light"] .nav-brand,
-    [data-theme="light"] .grant-title,
-    [data-theme="light"] .entry-header,
     [data-theme="light"] .pub-ref strong,
-    [data-theme="light"] .conf-title,
-    [data-theme="light"] h3.sub-heading {
+    [data-theme="light"] .conf-title {
       color: #0f172a;
-    }
-    [data-theme="light"] .social-icons a {
-      background-color: #e2e8f0;
-      color: #1e293b;
-    }
-    [data-theme="light"] .social-icons a:hover {
-      background-color: var(--accent);
-      color: #ffffff;
     }
     [data-theme="light"] .pub-item {
       background: #f8fafc;
@@ -45,31 +42,6 @@
       border-color: rgba(2, 132, 199, 0.35);
     }
 
-    /* 導覽列切換按鈕 */
-    .theme-toggle {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-    .theme-toggle:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-    .theme-toggle svg {
-      width: 17px;
-      height: 17px;
-      fill: currentColor;
-    }
-    }
     * {
       box-sizing: border-box;
     }
@@ -80,6 +52,7 @@
       line-height: 1.75;
       margin: 0;
       padding: 96px 20px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     /* 固定在最上方的滿版導覽列 */
@@ -129,6 +102,31 @@
       color: var(--accent);
     }
 
+    /* 導覽列 Light/Dark 切換按鈕 */
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -136,6 +134,7 @@
       padding: 48px;
       border-radius: 12px;
       border: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
     }
     h1 {
       font-size: 1.85rem;
@@ -153,7 +152,7 @@
       color: var(--accent);
     }
 
-    /* 年份分組膠囊標籤（參考附圖風格） */
+    /* 年份分組膠囊標籤 */
     .year-group {
       margin-bottom: 24px;
     }
@@ -276,7 +275,7 @@
       white-space: nowrap;
     }
 
-    /* 各等級期刊專屬配色（暗底微透＋亮字＋細邊框） */
+    /* 各等級期刊專屬配色 */
     .badge-ssci   { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
     .badge-sci    { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.4); }
     .badge-scie   { background: rgba(45, 212, 191, 0.14); color: #5eead4; border-color: rgba(45, 212, 191, 0.4); }
@@ -349,7 +348,8 @@
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="publications.html" class="active">Publications</a>
-        <a href="CV.htm">CV</a> <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+        <a href="CV.htm">CV</a>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
           <svg id="theme-icon" viewBox="0 0 24 24"></svg>
         </button>
       </div>
@@ -449,7 +449,7 @@
                     This paper aims to explore how a small state like Taiwan can maximize its international space amidst the shifting global order from U.S. unipolarity to intense U.S.-China strategic competition. It specifically questions whether betting solely on one superpower while marginalizing the other is a prudent strategy for gaining access to international organizations and events. Ultimately, the authors argue that instead of a one-sided diplomatic approach, Taiwan should leverage sophisticated bargaining skills to deepen cooperation with both China and the U.S. simultaneously to effectively secure its national interests.
                   </div>
                 </details>
-                <a class="action-btn" href="https://www.researchgate.net/profile/Mehmet-Ozkul/publication/362545700_Turkiye%27de_Tayvan_Calismalari_-III_Taiwan_Studies_in_Turkiye_-III/links/62f0cbb188b83e7320b9f82d/Tuerkiyede-Tayvan-Calismalari-III-Taiwan_Studies_in_Turkiye-III.pdf#page=126" target="_blank" rel="noopener noreferrer">PDF</a>
+                <a class="action-btn" href="https://www.researchgate.net/profile/Mehmet-Ozkul/publication/362545700_Turkiye%27de_Tayvan_Calismalari_-III_Taiwan_Studies_in_Turkiye_-III/links/62f0cbb188b83e7320b9f82d/Tuerkiyede-Tayvan-Calismalari-III-Taiwan_Studies_in-Turkiye-III.pdf#page=126" target="_blank" rel="noopener noreferrer">PDF</a>
               </div>
             </div>
           </div>
@@ -495,5 +495,34 @@
       &copy; 2026 Marco Jiunn-Cherng Teng. Hosted on GitHub Pages.
     </footer>
   </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const sunPath = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM5 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h2zm13.364-6.364a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zM7.05 16.95a1 1 0 0 1 0 1.414L5.636 19.778a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm11.314 2.828a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 0 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.05 7.05a1 1 0 0 1-1.414 0L4.222 5.636a1 1 0 0 1 1.414-1.414L7.05 5.636a1 1 0 0 1 0 1.414z"/>';
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          icon.innerHTML = moonPath;
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          icon.innerHTML = sunPath;
+        }
+      }
+
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      applyTheme(savedTheme);
+
+      btn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
 </body>
 </html>
