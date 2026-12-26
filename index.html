@@ -33,17 +33,32 @@
       padding-bottom: 24px;
       margin-bottom: 32px;
     }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .profile-photo {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;       /* 圓形大頭貼；想改微圓角方形可改為 12px */
+      object-fit: cover;
+      object-position: 60% 45%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
     h1 {
       margin: 0 0 8px 0;
       font-size: 2rem;
     }
     .subtitle {
       color: var(--muted);
-      margin: 0;
-      font-size: 1.05rem;
+      margin: 2px 0;
+      font-size: 0.9rem;        /* 兩行職稱字體已縮小 */
+      line-height: 1.5;
     }
     nav {
-      margin-top: 16px;
+      margin-top: 20px;
       display: flex;
       gap: 18px;
       flex-wrap: wrap;
@@ -65,6 +80,10 @@
       border-left: 3px solid var(--accent);
       padding-left: 10px;
     }
+    #about p {
+      text-align: justify;
+      margin-bottom: 16px;
+    }
     ul {
       padding-left: 20px;
     }
@@ -79,15 +98,25 @@
     }
     @media (max-width: 600px) {
       .container { padding: 28px 20px; }
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>Marco Jiunn-Cherng Teng</h1>
-      <p class="subtitle">Ph.D. Researcher, KU Leuven, Belgium</p>
-      <p class="subtitle">Ph.D. Candidate, National Sun Yat-sen University, Taiwan</p>
+      <div class="profile-header">
+        <img src="profile.jpg" alt="Marco Jiunn-Cherng Teng" class="profile-photo">
+        <div>
+          <h1>Marco Jiunn-Cherng Teng</h1>
+          <p class="subtitle">Ph.D. Researcher, KU Leuven, Belgium</p>
+          <p class="subtitle">Ph.D. Candidate, National Sun Yat-sen University, Taiwan</p>
+        </div>
+      </div>
       <nav>
         <a href="#about">About</a>
         <a href="#research">Research</a>
@@ -98,10 +127,10 @@
 
     <section id="about">
       <h2>About Me</h2>
-      <p style="text-align: justify;p { margin-bottom: 16px; };">
+      <p>
         Marco Jiunn-Cherng Teng is a PhD candidate at the Institute of Political Science at National Sun Yat-sen University (NSYSU), currently pursuing a joint doctoral degree in collaboration with the Faculty of Social Sciences at Katholieke Universiteit Leuven (KU Leuven). He holds an M.A. in East Asian Studies and a B.A. in Political Science, both from National Chengchi University (NCCU). His research focuses on comparative politics, political psychology, regional security and conflict, and Southeast Asian studies.
       </p>
-      <p style="text-align: justify;">
+      <p>
         Beyond his academic pursuits, Marco has extensive experience in policy research and strategic analysis within Taiwan’s leading think tanks. He served as a Research Associate at the Taiwan ASEAN Studies Center (TASC) within the Chung-Hua Institution for Economic Research (CIER), where he focused on regional economic integration and Taiwan’s engagement with Southeast Asia. Prior to this, he was an Assistant Researcher at the Taiwan Institute of Economic Research (TIER). These professional experiences have enabled him to cultivate a strong capability to bridge academic theory with practical policy output.
       </p>
     </section>
