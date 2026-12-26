@@ -8,10 +8,14 @@
     :root {
       --bg: #1e232a;
       --card-bg: #272d36;
+      --navbar-bg: rgba(30, 35, 42, 0.95);
       --text: #f1f5f9;
       --muted: #cbd5e1;
       --accent: #7dd3fc;
       --border: #3a424e;
+    }
+    * {
+      box-sizing: border-box;
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
@@ -19,8 +23,56 @@
       color: var(--text);
       line-height: 1.75;
       margin: 0;
-      padding: 48px 20px;
+      padding: 96px 20px 48px; /* 預留上方固定導覽列高度 */
     }
+
+    /* 固定在最上方的滿版導覽列 */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+    .nav-container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
     .container {
       max-width: 980px;
       margin: 0 auto;
@@ -29,22 +81,22 @@
       border-radius: 12px;
       border: 1px solid var(--border);
     }
-    header {
+    header.profile-section {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 24px;
+      padding-bottom: 28px;
       margin-bottom: 32px;
     }
     .profile-header {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 36px;
     }
     .profile-photo {
       width: 190px;
       height: 190px;
       border-radius: 50%;
       object-fit: cover;
-      object-position: 20% 45%; /* 第一個數字越小，人像越往右移 */
+      object-position: 35% 45%;
       border: 2px solid var(--border);
       flex-shrink: 0;
     }
@@ -89,21 +141,6 @@
       fill: currentColor;
     }
 
-    nav {
-      margin-top: 20px;
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    nav a {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 500;
-    }
-    nav a:hover {
-      text-decoration: underline;
-    }
-
     /* 雙欄主版面 */
     .main-grid {
       display: grid;
@@ -128,7 +165,7 @@
       font-weight: 700;
       color: #ffffff;
       text-decoration: underline;
-      text-underline-offset: 6px; /* 讓底線與文字保持一點呼吸空間，不會黏太緊 */
+      text-underline-offset: 6px;
       margin: 22px 0 10px 0;
     }
     h3.sub-heading:first-of-type {
@@ -229,6 +266,11 @@
 
     /* 手機版自動切換成單欄上下排列 */
     @media (max-width: 768px) {
+      body { padding-top: 84px; }
+      .nav-container { padding: 0 16px; }
+      .nav-brand { font-size: 1rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.88rem; }
       .container { padding: 28px 20px; }
       .main-grid {
         grid-template-columns: 1fr;
@@ -247,8 +289,20 @@
   </style>
 </head>
 <body>
+  <!-- 固定頂部導覽列 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Marco Jiunn-Cherng Teng</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="CV.htm">CV</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
-    <header>
+    <header class="profile-section">
       <div class="profile-header">
         <img src="profile.jpg" alt="Marco Jiunn-Cherng Teng" class="profile-photo">
         <div>
@@ -288,12 +342,6 @@
           </div>
         </div>
       </div>
-
-      <nav>
-        <a href="index.html">Home</a>
-        <a href="publications.html">Publications</a>
-        <a href="CV.htm">CV</a>
-      </nav>
     </header>
 
     <main class="main-grid">
