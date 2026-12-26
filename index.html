@@ -6,11 +6,12 @@
   <title>Marco Jiunn-Cherng Teng | Personal Website</title>
   <style>
     :root {
-      --bg: #fafafa;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #1d4ed8;
-      --border: #e5e7eb;
+      --bg: #1e232a;         /* 比參考圖稍微更深的深灰藍底色 */
+      --card-bg: #272d36;    /* 內容區塊微亮一階，增加層次感 */
+      --text: #f1f5f9;       /* 柔和亮白主文字 */
+      --muted: #cbd5e1;      /* 次要說明文字 */
+      --accent: #7dd3fc;     /* 深色底專用亮藍色（標題、連結） */
+      --border: #3a424e;     /* 低調的深灰分隔線 */
     }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
@@ -23,7 +24,7 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      background: #ffffff;
+      background: var(--card-bg);
       padding: 48px;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -50,6 +51,7 @@
     h1 {
       margin: 0 0 6px 0;
       font-size: 2rem;
+      color: #ffffff;
     }
     .subtitle {
       color: var(--muted);
@@ -58,7 +60,7 @@
       line-height: 1.5;
     }
 
-    /* 圓形社群圖示列（參考 Hung-Jui Guo 風格） */
+    /* 圓形社群圖示列 */
     .social-icons {
       display: flex;
       gap: 10px;
@@ -71,13 +73,14 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background-color: #9ca3af;
-      color: #ffffff;
+      background-color: #3f4856;
+      color: #f1f5f9;
       text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .social-icons a:hover {
       background-color: var(--accent);
+      color: #1e232a;
       transform: translateY(-2px);
     }
     .social-icons svg {
@@ -146,6 +149,7 @@
       align-items: baseline;
       gap: 12px;
       font-weight: 600;
+      color: #ffffff;
     }
     .entry-year {
       font-style: italic;
