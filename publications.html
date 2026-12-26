@@ -100,20 +100,30 @@
     .pub-ref strong {
       color: #ffffff;
     }
-    .pub-links {
-      margin-top: 8px;
+
+    /* 操作按鈕列（Abstract + PDF + DOI 並排，參考 Klaudia 風格） */
+    .pub-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
     }
-    .pub-links a {
-      color: var(--accent);
-      text-decoration: none;
-      font-size: 0.85rem;
-      margin-right: 10px;
-      border: 1px solid var(--border);
-      padding: 2px 10px;
-      border-radius: 4px;
+    .action-btn {
       display: inline-block;
+      padding: 2px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid #4b5563;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+      line-height: 1.5;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .pub-links a:hover {
+    .action-btn:hover {
       background: var(--accent);
       color: #1e232a;
       border-color: var(--accent);
@@ -121,34 +131,25 @@
 
     /* 可展開摘要樣式 */
     details.abstract {
-      margin-top: 10px;
+      display: inline-block;
     }
     details.abstract summary {
-      cursor: pointer;
-      color: var(--accent);
-      font-size: 0.86rem;
-      font-weight: 500;
-      display: inline-block;
-      border: 1px solid var(--border);
-      padding: 2px 10px;
-      border-radius: 4px;
       list-style: none;
       user-select: none;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
     details.abstract summary::-webkit-details-marker {
       display: none;
     }
-    details.abstract summary:hover {
-      background: var(--accent);
-      color: #1e232a;
+    details.abstract[open] summary {
+      background: rgba(125, 211, 252, 0.14);
+      color: var(--accent);
       border-color: var(--accent);
     }
-    details.abstract p {
-      margin: 10px 0 0 0;
+    .abstract-box {
+      margin-top: 12px;
       padding: 14px 16px;
       background: rgba(30, 35, 42, 0.7);
-      border-left: 3px solid var(--border);
+      border-left: 3px solid var(--accent);
       border-radius: 0 6px 6px 0;
       font-size: 0.92rem;
       color: var(--muted);
@@ -228,12 +229,15 @@
         <div class="pub-item">
           <div class="pub-ref">
             <strong>Teng, Marco Jiunn-Cherng</strong> (Forthcoming). "From Crony Capitalism to Political Inequality: The Mediating Role of Economic Inequality in Post-Authoritarian Indonesia." <em>Bandung: Journal of the Global South</em>.
-            <details class="abstract">
-              <summary>Abstract</summary>
-              <p>
-                As a democratic country, why can’t the Indonesian people receive a response from the government? This piques the curiosity and raises the following question: Does Indonesia’s crony capitalism truly influence Indonesia’s economic inequality? Is there a correlation between political inequality and economic inequality in Indonesia? This article argues that after Indonesia’s democratization, crony capitalism did not end with the fall of the authoritarian government. Instead, it evolved and persisted within Indonesia’s democratic society, further exacerbating economic inequality through capital support during election campaigns. Furthermore, long-term economic inequality exacerbates the disparity between the rich and the poor. Additionally, a decline in government responsiveness to the public has led to citizens’ participation without influence. Consequently, candidates reliant on political contributions are more likely to prioritize the interests of the wealthy, leading to an “inequality trap” that further exacerbates the situation for the citizens of Indonesia.
-              </p>
-            </details>
+
+            <div class="pub-actions">
+              <details class="abstract">
+                <summary class="action-btn">Abstract</summary>
+                <div class="abstract-box">
+                  As a democratic country, why can’t the Indonesian people receive a response from the government? This piques the curiosity and raises the following question: Does Indonesia’s crony capitalism truly influence Indonesia’s economic inequality? Is there a correlation between political inequality and economic inequality in Indonesia? This article argues that after Indonesia’s democratization, crony capitalism did not end with the fall of the authoritarian government. Instead, it evolved and persisted within Indonesia’s democratic society, further exacerbating economic inequality through capital support during election campaigns. Furthermore, long-term economic inequality exacerbates the disparity between the rich and the poor. Additionally, a decline in government responsiveness to the public has led to citizens’ participation without influence. Consequently, candidates reliant on political contributions are more likely to prioritize the interests of the wealthy, leading to an “inequality trap” that further exacerbates the situation for the citizens of Indonesia.
+                </div>
+              </details>
+            </div>
           </div>
           <div class="badge-group">
             <span class="badge badge-esci">ESCI</span>
@@ -245,12 +249,17 @@
         <div class="pub-item">
           <div class="pub-ref">
             <strong>Teng, Jiunn-Cherng</strong> (2024). "2019 年印尼總統大選期間促使華報澄清選舉假訊息因素探討 [A Study on Factors Influencing Chinese Newspapers’ Efforts to Debunk Electoral Fake News During the 2019 Indonesian Presidential Election]." <em>East Asian Studies</em> [東亞研究], 55(1): pp. 63–92. (Written in Chinese)
-            <details class="abstract">
-              <summary>Abstract</summary>
-              <p>
-                This article takes the three most influential Chinese-language newspapers in Indonesia—Indonesia Shang Bao, International Daily News, and Harian Indonesia—as research objects, analyzing their efforts to combat fake news. Furthermore, through cross-analysis, it will explore the factors that drove these three newspapers to clarify fake news before and after the 2019 Indonesian presidential election.
-              </p>
-            </details>
+
+            <div class="pub-actions">
+              <details class="abstract">
+                <summary class="action-btn">Abstract</summary>
+                <div class="abstract-box">
+                  On May 21, 2019, the Indonesian government implemented the largest social media blocking measures since the country's democratization. The blocked social media platforms included Facebook, WhatsApp, and Instagram. The government's objective was to prevent the supporters of the losing candidate, Prabowo, from causing the protests to spiral out of control due to incitement. However, the next day, during some of the protests, slogans such as "Expel the Chinese (Usir Cina)" and "Beware of Foreigners (Awas Asing)" began to appear, accusing the winning president, Joko Widodo, of being overly pro-China on economic issues. These phenomena inevitably brought back memories of the fake news circulating online during the 2014 Indonesian presidential election, which falsely claimed that Joko Widodo was Chinese or a member of the Communist Party. These slogans, combined with the effects of the 2014 campaign that smeared Widodo with claims of Chinese ancestry and Communist ties, have indeed caused concern among the Indonesian Chinese community. Given that most previous studies have focused on how the Indonesian government suppresses fake news, there has been little exploration of how Indonesian newspapers, particularly Indonesian Chinese-language newspapers, have responded to the issue of fake news. As a primary channel of news dissemination in the traditional Chinese community, did Indonesian Chinese-language newspapers actively debunk rumors for the Chinese community during the 2019 Indonesian presidential election? Do the issues that various Indonesian Chinese newspapers focus on align with the needs and concerns of their primary readership? This article takes the three most influential Chinese-language newspapers in Indonesia-Indonesia Shang Bao, International Daily News, and Harian Indonesia-as research objects, analyzing their efforts to combat fake news. Furthermore, through cross-analysis, it will explore the factors that drove these three newspapers to clarify fake news before and after the 2019 Indonesian presidential election. This article aims to analyze the behavior of Indonesian Chinese newspapers in clarifying fake news to understand the role they play and their importance within the Chinese community in Indonesia, thereby contributing to the accumulation of knowledge for future research on related topics.
+                </div>
+              </details>
+              <a class="action-btn" href="https://www.researchgate.net/profile/Jiunn-Cherng-Teng/publication/393778991_2019_nianyinnizongtongdaxuanqijiancushihuabaochengqingxuanjujiaxunxiyinsutantao/links/687928db1a77b36b5b03d945/2019-nianyinnizongtongdaxuanqijiancushihuabaochengqingxuanjujiaxunxiyinsutantao.pdf" target="_blank" rel="noopener noreferrer">PDF</a>
+              <a class="action-btn" href="https://www.airitilibrary.com/Article/Detail?DocID=10132546-N202504260009-00002" target="_blank" rel="noopener noreferrer">DOI</a>
+            </div>
           </div>
         </div>
 
@@ -258,12 +267,16 @@
         <div class="pub-item">
           <div class="pub-ref">
             <strong>Teng, Jiunn-Cherng</strong> (2022). "Behind the Leverage of Taiwan’s New Southbound Policy: New Market Opportunities and Disproving Confrontation." <em>International Journal of Taiwan Studies</em>, 5(1): pp. 145–163.
-            <details class="abstract">
-              <summary>Abstract</summary>
-              <p>
-                This paper argues that the policy intent behind the New Southbound Policy is not to directly confront mainland China, despite Beijing’s pressure on Taiwan. This hypothesis will be explored by analysing and comparing the 21st Century Maritime Silk Road and the New Southbound Policy.
-              </p>
-            </details>
+
+            <div class="pub-actions">
+              <details class="abstract">
+                <summary class="action-btn">Abstract</summary>
+                <div class="abstract-box">
+                  This paper argues that the policy intent behind the New Southbound Policy is not to directly confront mainland China, despite Beijing’s pressure on Taiwan. This hypothesis will be explored by analysing and comparing the 21st Century Maritime Silk Road and the New Southbound Policy.
+                </div>
+              </details>
+              <a class="action-btn" href="https://brill.com/view/journals/ijts/5/1/article-p145_145.xml" target="_blank" rel="noopener noreferrer">DOI</a>
+            </div>
           </div>
           <div class="badge-group">
             <span class="badge badge-esci">ESCI</span>
@@ -279,12 +292,16 @@
         <div class="pub-item">
           <div class="pub-ref">
             Sung, Chun-Hsuan, &amp; <strong>Teng, Jiunn-Cherng</strong> (2022). "Being Small Playing Smart: Taiwan as a Small State to Expand International Space." In <em>Taiwan Study in Turkey – III (History, Economy &amp; International Relations)</em>, pp. 125–146.
-            <details class="abstract">
-              <summary>Abstract</summary>
-              <p>
-                This paper aims to explore how a small state like Taiwan can maximize its international space amidst the shifting global order from U.S. unipolarity to intense U.S.-China strategic competition. It specifically questions whether betting solely on one superpower while marginalizing the other is a prudent strategy for gaining access to international organizations and events. Ultimately, the authors argue that instead of a one-sided diplomatic approach, Taiwan should leverage sophisticated bargaining skills to deepen cooperation with both China and the U.S. simultaneously to effectively secure its national interests.
-              </p>
-            </details>
+
+            <div class="pub-actions">
+              <details class="abstract">
+                <summary class="action-btn">Abstract</summary>
+                <div class="abstract-box">
+                  This paper aims to explore how a small state like Taiwan can maximize its international space amidst the shifting global order from U.S. unipolarity to intense U.S.-China strategic competition. It specifically questions whether betting solely on one superpower while marginalizing the other is a prudent strategy for gaining access to international organizations and events. Ultimately, the authors argue that instead of a one-sided diplomatic approach, Taiwan should leverage sophisticated bargaining skills to deepen cooperation with both China and the U.S. simultaneously to effectively secure its national interests.
+                </div>
+              </details>
+              <a class="action-btn" href="https://www.researchgate.net/profile/Mehmet-Ozkul/publication/362545700_Turkiye%27de_Tayvan_Calismalari_-III_Taiwan_Studies_in_Turkiye_-III/links/62f0cbb188b83e7320b9f82d/Tuerkiyede-Tayvan-Calismalari-III-Taiwan_Studies_in_Turkiye-III.pdf#page=126" target="_blank" rel="noopener noreferrer">PDF</a>
+            </div>
           </div>
         </div>
       </section>
