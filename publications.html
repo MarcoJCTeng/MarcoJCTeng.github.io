@@ -6,13 +6,69 @@
   <title>Publications | Marco Jiunn-Cherng Teng</title>
   <style>
     :root {
-      --bg: #1e232a;
-      --card-bg: #272d36;
-      --navbar-bg: rgba(30, 35, 42, 0.95);
-      --text: #f1f5f9;
-      --muted: #cbd5e1;
-      --accent: #7dd3fc;
-      --border: #3a424e;
+         /* Light Mode 配色 */
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+    [data-theme="light"] h1,
+    [data-theme="light"] .nav-brand,
+    [data-theme="light"] .grant-title,
+    [data-theme="light"] .entry-header,
+    [data-theme="light"] .pub-ref strong,
+    [data-theme="light"] .conf-title,
+    [data-theme="light"] h3.sub-heading {
+      color: #0f172a;
+    }
+    [data-theme="light"] .social-icons a {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    [data-theme="light"] .social-icons a:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="light"] .pub-item {
+      background: #f8fafc;
+    }
+    [data-theme="light"] .abstract-box {
+      background: #f1f5f9;
+    }
+    [data-theme="light"] .year-pill {
+      color: #0c4a6e;
+      background: #e0f2fe;
+      border-color: rgba(2, 132, 199, 0.35);
+    }
+
+    /* 導覽列切換按鈕 */
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
     }
     * {
       box-sizing: border-box;
@@ -293,7 +349,9 @@
       <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="publications.html" class="active">Publications</a>
-        <a href="CV.htm">CV</a>
+        <a href="CV.htm">CV</a> <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+          <svg id="theme-icon" viewBox="0 0 24 24"></svg>
+        </button>
       </div>
     </div>
   </nav>
