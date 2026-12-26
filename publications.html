@@ -65,48 +65,126 @@
       margin: 0 0 24px 0;
     }
     section {
-      margin-bottom: 36px;
+      margin-bottom: 40px;
     }
     h2 {
       font-size: 1.25rem;
-      margin: 0 0 16px 0;
+      margin: 0 0 18px 0;
       border-left: 3px solid var(--accent);
       padding-left: 10px;
       color: var(--accent);
     }
+
+    /* Reference 項目排版：左邊引用文字，右邊等級標籤 */
     .pub-item {
-      margin-bottom: 22px;
-      padding-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
+      padding-bottom: 22px;
       border-bottom: 1px dashed var(--border);
     }
     .pub-item:last-child {
       border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
     }
-    .pub-title {
-      font-size: 1.05rem;
-      font-weight: 600;
+    .pub-ref {
+      flex: 1;
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+    .pub-ref strong {
       color: #ffffff;
-      margin: 0 0 4px 0;
     }
-    .pub-meta {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin: 0 0 8px 0;
+    .pub-links {
+      margin-top: 8px;
     }
     .pub-links a {
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.88rem;
-      margin-right: 12px;
+      font-size: 0.85rem;
+      margin-right: 10px;
       border: 1px solid var(--border);
       padding: 2px 10px;
       border-radius: 4px;
+      display: inline-block;
     }
     .pub-links a:hover {
       background: var(--accent);
       color: #1e232a;
       border-color: var(--accent);
     }
+
+    /* 可展開摘要樣式 */
+    details.abstract {
+      margin-top: 10px;
+    }
+    details.abstract summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 500;
+      display: inline-block;
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 4px;
+      list-style: none;
+      user-select: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    details.abstract summary::-webkit-details-marker {
+      display: none;
+    }
+    details.abstract summary:hover {
+      background: var(--accent);
+      color: #1e232a;
+      border-color: var(--accent);
+    }
+    details.abstract p {
+      margin: 10px 0 0 0;
+      padding: 14px 16px;
+      background: rgba(30, 35, 42, 0.7);
+      border-left: 3px solid var(--border);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      text-align: justify;
+      line-height: 1.7;
+    }
+
+    /* 期刊等級標籤容器 */
+    .badge-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      padding-top: 3px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* 各等級期刊專屬配色（暗底微透＋亮字＋細邊框） */
+    .badge-ssci   { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }  /* 亮藍 */
+    .badge-sci    { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; border-color: rgba(52, 211, 153, 0.4); }  /* 翠綠 */
+    .badge-scie   { background: rgba(45, 212, 191, 0.14); color: #5eead4; border-color: rgba(45, 212, 191, 0.4); }  /* 青綠 */
+    .badge-ahci   { background: rgba(244, 114, 182, 0.14); color: #f9a8d4; border-color: rgba(244, 114, 182, 0.4); } /* 玫瑰粉 */
+    .badge-esci   { background: rgba(129, 140, 248, 0.14); color: #c7d2fe; border-color: rgba(129, 140, 248, 0.45); }/* 靛紫 */
+    .badge-tssci  { background: rgba(251, 146, 60, 0.14);  color: #fdba74; border-color: rgba(251, 146, 60, 0.42); } /* 琥珀橘 */
+    .badge-scopus { background: rgba(234, 179, 8, 0.14);   color: #fde047; border-color: rgba(234, 179, 8, 0.4); }   /* 金黃 */
+
     footer {
       border-top: 1px solid var(--border);
       padding-top: 16px;
@@ -114,8 +192,16 @@
       color: var(--muted);
       font-size: 0.9rem;
     }
-    @media (max-width: 600px) {
+
+    @media (max-width: 680px) {
       .container { padding: 28px 20px; }
+      .pub-item {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .badge-group {
+        justify-content: flex-start;
+      }
     }
   </style>
 </head>
@@ -137,29 +223,78 @@
 
       <section id="journal-articles">
         <h2>Peer-Reviewed Journal Articles</h2>
+
+        <!-- 1. Bandung: Journal of the Global South -->
         <div class="pub-item">
-          <p class="pub-title">From Crony Capitalism to Political Inequality: The Mediating Role of Economic Inequality in Post-Authoritarian Indonesia</p>
-          <p class="pub-meta">Marco Jiunn-Cherng Teng · <em>Journal Name</em> (Year)</p>
-          <div class="pub-links">
-            <a href="#" target="_blank" rel="noopener noreferrer">DOI / Link</a>
-            <a href="#" target="_blank" rel="noopener noreferrer">PDF</a>
+          <div class="pub-ref">
+            <strong>Teng, Marco Jiunn-Cherng</strong> (Forthcoming). "From Crony Capitalism to Political Inequality: The Mediating Role of Economic Inequality in Post-Authoritarian Indonesia." <em>Bandung: Journal of the Global South</em>.
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>
+                As a democratic country, why can’t the Indonesian people receive a response from the government? This piques the curiosity and raises the following question: Does Indonesia’s crony capitalism truly influence Indonesia’s economic inequality? Is there a correlation between political inequality and economic inequality in Indonesia? This article argues that after Indonesia’s democratization, crony capitalism did not end with the fall of the authoritarian government. Instead, it evolved and persisted within Indonesia’s democratic society, further exacerbating economic inequality through capital support during election campaigns. Furthermore, long-term economic inequality exacerbates the disparity between the rich and the poor. Additionally, a decline in government responsiveness to the public has led to citizens’ participation without influence. Consequently, candidates reliant on political contributions are more likely to prioritize the interests of the wealthy, leading to an “inequality trap” that further exacerbates the situation for the citizens of Indonesia.
+              </p>
+            </details>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-esci">ESCI</span>
+            <span class="badge badge-scopus">Scopus</span>
+          </div>
+        </div>
+
+        <!-- 2. East Asian Studies [東亞研究] -->
+        <div class="pub-item">
+          <div class="pub-ref">
+            <strong>Teng, Jiunn-Cherng</strong> (2024). "2019 年印尼總統大選期間促使華報澄清選舉假訊息因素探討 [A Study on Factors Influencing Chinese Newspapers’ Efforts to Debunk Electoral Fake News During the 2019 Indonesian Presidential Election]." <em>East Asian Studies</em> [東亞研究], 55(1): pp. 63–92. (Written in Chinese)
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>
+                This article takes the three most influential Chinese-language newspapers in Indonesia—Indonesia Shang Bao, International Daily News, and Harian Indonesia—as research objects, analyzing their efforts to combat fake news. Furthermore, through cross-analysis, it will explore the factors that drove these three newspapers to clarify fake news before and after the 2019 Indonesian presidential election.
+              </p>
+            </details>
+          </div>
+        </div>
+
+        <!-- 3. International Journal of Taiwan Studies -->
+        <div class="pub-item">
+          <div class="pub-ref">
+            <strong>Teng, Jiunn-Cherng</strong> (2022). "Behind the Leverage of Taiwan’s New Southbound Policy: New Market Opportunities and Disproving Confrontation." <em>International Journal of Taiwan Studies</em>, 5(1): pp. 145–163.
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>
+                This paper argues that the policy intent behind the New Southbound Policy is not to directly confront mainland China, despite Beijing’s pressure on Taiwan. This hypothesis will be explored by analysing and comparing the 21st Century Maritime Silk Road and the New Southbound Policy.
+              </p>
+            </details>
+          </div>
+          <div class="badge-group">
+            <span class="badge badge-esci">ESCI</span>
+            <span class="badge badge-scopus">Scopus</span>
           </div>
         </div>
       </section>
 
-      <section id="working-papers">
-        <h2>Working Papers &amp; Manuscripts Under Review</h2>
+      <section id="book-chapters">
+        <h2>Book Chapters</h2>
+
+        <!-- 4. Taiwan Study in Turkey – III -->
         <div class="pub-item">
-          <p class="pub-title">Paper Title Here</p>
-          <p class="pub-meta">Marco Jiunn-Cherng Teng · Under Review / In Progress</p>
+          <div class="pub-ref">
+            Sung, Chun-Hsuan, &amp; <strong>Teng, Jiunn-Cherng</strong> (2022). "Being Small Playing Smart: Taiwan as a Small State to Expand International Space." In <em>Taiwan Study in Turkey – III (History, Economy &amp; International Relations)</em>, pp. 125–146.
+            <details class="abstract">
+              <summary>Abstract</summary>
+              <p>
+                This paper aims to explore how a small state like Taiwan can maximize its international space amidst the shifting global order from U.S. unipolarity to intense U.S.-China strategic competition. It specifically questions whether betting solely on one superpower while marginalizing the other is a prudent strategy for gaining access to international organizations and events. Ultimately, the authors argue that instead of a one-sided diplomatic approach, Taiwan should leverage sophisticated bargaining skills to deepen cooperation with both China and the U.S. simultaneously to effectively secure its national interests.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 
       <section id="conferences">
         <h2>Conference Presentations</h2>
         <div class="pub-item">
-          <p class="pub-title">Fractured Consensus Under External Threats: Mapping Affective Polarization and Generational Difference in the Taiwan Strait</p>
-          <p class="pub-meta">19th Pan-European Conference on International Relations (EISA PEC), Lisbon, Portugal (September 2026)</p>
+          <div class="pub-ref">
+            <strong>Teng, Marco Jiunn-Cherng</strong> (2026). "Fractured Consensus Under External Threats: Mapping Affective Polarization and Generational Difference in the Taiwan Strait." Presented at the 19th Pan-European Conference on International Relations (EISA PEC), Lisbon, Portugal, September 2026.
+          </div>
         </div>
       </section>
     </main>
