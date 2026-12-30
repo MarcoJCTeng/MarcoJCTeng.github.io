@@ -212,7 +212,7 @@
       padding-left: 10px;
       color: var(--accent);
     }
-    /* Grants / Awards 白色粗體次標題：與 h2 同大並加上底線 */
+    /* 白色粗體次標題：與 h2 同大並加上底線 */
     h3.sub-heading {
       font-size: 1.25rem;
       font-weight: 700;
@@ -237,7 +237,7 @@
       margin-bottom: 10px;
     }
 
-    /* Grants & Awards：標題粗體＋下方斜體小字機構＋固定右側斜體年份 */
+    /* Grants & Scholarships/Awards：標題粗體＋下方斜體小字機構＋固定右側斜體年份 */
     .grant-list {
       list-style: none;
       padding: 0;
@@ -401,7 +401,7 @@
     </header>
 
     <main class="main-grid">
-      <!-- 左欄：About Me、Grants & Awards -->
+      <!-- 左欄：About Me、Grants、Scholarships & Awards -->
       <div class="left-column">
         <section id="about">
           <h2>About Me</h2>
@@ -414,9 +414,7 @@
         </section>
 
         <section id="grants">
-          <h2>Grants &amp; Awards</h2>
-
-          <h3 class="sub-heading">Grants</h3>
+          <h2>Grants</h2>
           <ul class="grant-list">
             <li class="grant-row">
               <div>
@@ -454,8 +452,12 @@
               <span class="grant-years">2019, 2023, 2024, 2025</span>
             </li>
           </ul>
+        </section>
 
-          <h3 class="sub-heading">Scholarship / Awards</h3>
+        <section id="scholarships-awards">
+          <h2>Scholarships &amp; Awards</h2>
+
+          <h3 class="sub-heading">Scholarships</h3>
           <ul class="grant-list">
             <li class="grant-row">
               <div>
@@ -465,7 +467,7 @@
             </li>
             <li class="grant-row">
               <div>
-                <span class="grant-title">Scholarship of Ministry of Foreign Affairs, Taiwan</span>
+                <span class="grant-title">MOFA Diplomatic Scholarship, Taiwan</span>
               </div>
               <span class="grant-years">2024</span>
             </li>
@@ -475,6 +477,10 @@
               </div>
               <span class="grant-years">2022–2025</span>
             </li>
+          </ul>
+
+          <h3 class="sub-heading">Awards</h3>
+          <ul class="grant-list">
             <li class="grant-row">
               <div>
                 <span class="grant-title">Graduate Institute of East Asian Studies, National Chengchi University Awards for Outstanding Student</span>
@@ -563,29 +569,4 @@
     (function () {
       const btn = document.getElementById('theme-toggle');
       const icon = document.getElementById('theme-icon');
-      const sunPath = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM5 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h2zm13.364-6.364a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zM7.05 16.95a1 1 0 0 1 0 1.414L5.636 19.778a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm11.314 2.828a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 0 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.05 7.05a1 1 0 0 1-1.414 0L4.222 5.636a1 1 0 0 1 1.414-1.414L7.05 5.636a1 1 0 0 1 0 1.414z"/>';
-      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
-
-      function applyTheme(theme) {
-        if (theme === 'light') {
-          document.documentElement.setAttribute('data-theme', 'light');
-          icon.innerHTML = moonPath;
-        } else {
-          document.documentElement.removeAttribute('data-theme');
-          icon.innerHTML = sunPath;
-        }
-      }
-
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      applyTheme(savedTheme);
-
-      btn.addEventListener('click', function () {
-        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const next = current === 'light' ? 'dark' : 'light';
-        localStorage.setItem('theme', next);
-        applyTheme(next);
-      });
-    })();
-  </script>
-</body>
-</html>
+      const sunPath = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM5 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h2zm13.364-6.36
