@@ -1,3 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marco Jiunn-Cherng Teng | Personal Website</title>
+  <style>
+    :root {
+      --bg: #1e232a;
+      --card-bg: #272d36;
+      --navbar-bg: rgba(30, 35, 42, 0.95);
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --accent: #7dd3fc;
+      --border: #3a424e;
+    }
+    /* Light Mode 配色 */
+    [data-theme="light"] {
+      --bg: #f1f5f9;
+      --card-bg: #ffffff;
+      --navbar-bg: rgba(255, 255, 255, 0.95);
+      --text: #1e293b;
+      --muted: #475569;
+      --accent: #0284c7;
+      --border: #cbd5e1;
+    }
+    [data-theme="light"] h1,
+    [data-theme="light"] .nav-brand,
+    [data-theme="light"] .grant-title,
+    [data-theme="light"] .entry-header,
+    [data-theme="light"] h3.sub-heading {
+      color: #0f172a;
+    }
+    [data-theme="light"] .social-icons a {
+      background-color: #e2e8f0;
+      color: #1e293b;
+    }
+    [data-theme="light"] .social-icons a:hover {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      margin: 0;
+      padding: 96px 20px 48px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* 固定在最上方的滿版導覽列 */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 64px;
+      background: var(--navbar-bg);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+    }
+    .nav-container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    /* 導覽列 Light/Dark 切換按鈕 */
+    .theme-toggle {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .theme-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .theme-toggle svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    header.profile-section {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+      margin-bottom: 32px;
+    }
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .profile-photo {
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: 35% 45%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 2rem;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 2px 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* 圓形社群圖示列 */
+    .social-icons {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #3f4856;
+      color: #f1f5f9;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .social-icons a:hover {
+      background-color: var(--accent);
+      color: #1e232a;
+      transform: translateY(-2px);
+    }
+    .social-icons svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    /* 雙欄主版面 */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    section {
+      margin-bottom: 36px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 0 0 14px 0;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+      color: var(--accent);
+    }
+    /* 白色粗體次標題：與 h2 同大並加上底線 */
+    h3.sub-heading {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+      margin: 22px 0 10px 0;
+    }
+    h3.sub-heading:first-of-type {
+      margin-top: 8px;
+    }
+
+    #about p {
+      text-align: justify;
+      margin: 0 0 16px 0;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+    li {
+      margin-bottom: 10px;
+    }
+
+    /* Grants & Scholarships/Awards：標題粗體＋下方斜體小字機構＋固定右側斜體年份 */
+    .grant-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+    }
+    .grant-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 150px;
+      column-gap: 20px;
+      align-items: baseline;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .grant-row:last-child {
+      border-bottom: none;
+    }
+    .grant-title {
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .grant-org {
+      display: block;
+      font-style: italic;
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .grant-years {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    /* 右欄 Education / Experience 項目樣式 */
+    .entry-list {
+      list-style: square;
+      padding-left: 18px;
+    }
+    .entry-list li {
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+    .entry-year {
+      font-style: italic;
+      font-weight: 400;
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .entry-sub {
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .entry-org {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* 手機版自動切換成單欄上下排列 */
+    @media (max-width: 768px) {
+      body { padding-top: 84px; }
+      .nav-container { padding: 0 16px; }
+      .nav-brand { font-size: 1rem; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.88rem; }
+      .container { padding: 28px 20px; }
+      .main-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+      .grant-row {
+        grid-template-columns: 1fr;
+        row-gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 固定頂部導覽列 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">Marco Jiunn-Cherng Teng</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="publications.html">Publications</a>
+        <a href="CV.htm">CV</a>
+        <button class="theme-toggle" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle light/dark mode">
+          <svg id="theme-icon" viewBox="0 0 24 24"></svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header class="profile-section">
+      <div class="profile-header">
+        <img src="profile.jpg" alt="Marco Jiunn-Cherng Teng" class="profile-photo">
+        <div>
+          <h1>Marco Jiunn-Cherng Teng</h1>
+          <p class="subtitle">Ph.D. Researcher, KU Leuven, Belgium</p>
+          <p class="subtitle">Ph.D. Candidate, National Sun Yat-sen University, Taiwan</p>
+
+          <!-- 圓形圖示連結列 -->
+          <div class="social-icons">
+            <!-- Email -->
+            <a href="mailto:marcojcteng@gmail.com" title="Email" aria-label="Email">
+              <svg viewBox="0 0 24 24">
+                <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+              </svg>
+            </a>
+
+            <!-- Google Scholar -->
+            <a href="https://scholar.google.com/citations?hl=en&user=-DmUiEcAAAAJ" target="_blank" rel="noopener noreferrer" title="Google Scholar" aria-label="Google Scholar">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zm0 13.5l-7-3.82v3.82C5 19 8.13 21 12 21s7-2 7-4.5v-3.82l-7 3.82z"/>
+              </svg>
+            </a>
+
+            <!-- ORCID -->
+            <a href="https://orcid.org/0009-0009-0924-7046" target="_blank" rel="noopener noreferrer" title="ORCID" aria-label="ORCID">
+              <svg viewBox="0 0 24 24">
+                <path d="M8.5 7.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zM7.4 9.5h2.2V18H7.4V9.5zm4.8 0h3.6c3.2 0 5.2 1.8 5.2 4.25S19 18 15.8 18h-3.6V9.5zm2.2 1.9v4.7h1.3c2 0 3.1-1 3.1-2.35s-1.1-2.35-3.1-2.35h-1.3z"/>
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/marco-jiunn-cherng-teng-8b0283274/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <!-- 左欄：About Me、Grants、Scholarships & Awards -->
+      <div class="left-column">
+        <section id="about">
+          <h2>About Me</h2>
+          <p>
+            Marco Jiunn-Cherng Teng is a PhD candidate at the Institute of Political Science at National Sun Yat-sen University (NSYSU), currently pursuing a joint doctoral degree in collaboration with the Faculty of Social Sciences at Katholieke Universiteit Leuven (KU Leuven). He holds an M.A. in East Asian Studies and a B.A. in Political Science, both from National Chengchi University (NCCU). His research focuses on civil engagement, political psychology, regional security and conflict, and Southeast Asian studies.
+          </p>
+          <p>
+            Beyond his academic pursuits, Marco has extensive experience in policy research and strategic analysis within Taiwan’s leading think tanks. He served as a Research Associate at the Taiwan ASEAN Studies Center (TASC) within the Chung-Hua Institution for Economic Research (CIER), where he focused on regional economic integration and Taiwan’s engagement with Southeast Asia. Prior to this, he was an Assistant Researcher at the Taiwan Institute of Economic Research (TIER). These professional experiences have enabled him to cultivate a strong capability to bridge academic theory with practical policy output.
+          </p>
+        </section>
+
+        <section id="grants">
+          <h2>Grants</h2>
+          <ul class="grant-list">
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Taiwan–Belgium–Netherlands Academic Exchange and International Mobility Grant Program<br>台比荷學術交流與國際移動力補助計畫</span>
+                <span class="grant-org">Ministry of Education, Taiwan</span>
+              </div>
+              <span class="grant-years">2026</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Graduate Students Study Abroad Program<br>國科會博士生千里馬</span>
+                <span class="grant-org">Ministry of Science and Technology, Taiwan</span>
+              </div>
+              <span class="grant-years">2026</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Travel Grants - NSYSU</span>
+                <span class="grant-org">College of Social Science, National Sun Yat-sen University</span>
+              </div>
+              <span class="grant-years">2023, 2024</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">Travel Grants - NCCU</span>
+                <span class="grant-org">College of International Affairs, National Chengchi University</span>
+              </div>
+              <span class="grant-years">2018, 2019</span>
+            </li>
+            <li class="grant-row">
+              <div>
+                <span class="grant-title">International Conference Participation Scholarship</span>
+                <span class="grant-org">Ministry of Science and Technology, Taiwan</span>
+              </div>
+              <span class="grant-years">2019, 2023, 2024, 2025</span>
+            </li>
+          </ul>
+        </section>
+
         <section id="scholarships-awards">
           <h2>Scholarships &amp; Awards</h2>
 
@@ -33,3 +489,109 @@
             </li>
           </ul>
         </section>
+      </div>
+
+      <!-- 右欄：Education、Research Interests、Experience -->
+      <aside class="right-column">
+        <section id="education">
+          <h2>Education</h2>
+          <ul class="entry-list">
+            <li>
+              <div class="entry-header">
+                <span>PhD, Political Science</span>
+                <span class="entry-year">Present</span>
+              </div>
+              <div class="entry-sub">Voting and Democracy Research Group</div>
+              <div class="entry-org">Katholieke Universiteit Leuven</div>
+            </li>
+            <li>
+              <div class="entry-header">
+                <span>PhD, Political Science</span>
+                <span class="entry-year">Present</span>
+              </div>
+              <div class="entry-org">National Sun Yat-sen University</div>
+            </li>
+            <li>
+              <div class="entry-header">
+                <span>M.A., East Asian Studies</span>
+                <span class="entry-year">2019</span>
+              </div>
+              <div class="entry-org">National Chengchi University</div>
+            </li>
+            <li>
+              <div class="entry-header">
+                <span>B.A., Political Science</span>
+                <span class="entry-year">2016</span>
+              </div>
+              <div class="entry-org">National Chengchi University</div>
+            </li>
+          </ul>
+        </section>
+
+        <section id="research">
+          <h2>Research Interests</h2>
+          <ul>
+            <li>Civil Engagement</li>
+            <li>Political Psychology</li>
+            <li>Regional Security and Conflict</li>
+            <li>Southeast Asian Studies</li>
+          </ul>
+        </section>
+
+        <section id="experience">
+          <h2>Experience</h2>
+          <ul class="entry-list">
+            <li>
+              <div class="entry-header">
+                <span>Research Associate</span>
+                <span class="entry-year">2021–2022</span>
+              </div>
+              <div class="entry-org">Chung-Hua Institution for Economic Research, Taiwan</div>
+            </li>
+            <li>
+              <div class="entry-header">
+                <span>Assistant Researcher</span>
+                <span class="entry-year">2020–2020</span>
+              </div>
+              <div class="entry-org">Taiwan Institute of Economic Research, Taiwan</div>
+            </li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      &copy; 2026 Marco Jiunn-Cherng Teng. Hosted on GitHub Pages.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const sunPath = '<path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 1 1 0 2h-2a1 1 0 1 1 0-2h2zM5 12a1 1 0 1 1 0 2H3a1 1 0 1 1 0-2h2zm13.364-6.364a1 1 0 0 1 0 1.414l-1.414 1.414a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zM7.05 16.95a1 1 0 0 1 0 1.414L5.636 19.778a1 1 0 1 1-1.414-1.414l1.414-1.414a1 1 0 0 1 1.414 0zm11.314 2.828a1 1 0 0 1-1.414 0l-1.414-1.414a1 1 0 0 1 1.414-1.414l1.414 1.414a1 1 0 0 1 0 1.414zM7.05 7.05a1 1 0 0 1-1.414 0L4.222 5.636a1 1 0 0 1 1.414-1.414L7.05 5.636a1 1 0 0 1 0 1.414z"/>';
+      const moonPath = '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+
+      function applyTheme(theme) {
+        if (theme === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+          icon.innerHTML = moonPath;
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+          icon.innerHTML = sunPath;
+        }
+      }
+
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      applyTheme(savedTheme);
+
+      btn.addEventListener('click', function () {
+        const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('theme', next);
+        applyTheme(next);
+      });
+    })();
+  </script>
+</body>
+</html>
